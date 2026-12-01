@@ -742,7 +742,7 @@ jobs:
         run: |
           dependabot_dir="\${{ steps.metadata.outputs.directory }}"
           if [[ "$dependabot_dir" == "/" || "$dependabot_dir" == "/main" ]]; then
-            echo "workspace=-iwr" >> $GITHUB_OUTPUT
+            echo "workspace=--include-workspace-root" >> $GITHUB_OUTPUT
           else
             # strip leading slash from directory so it works as a
             # a path to the workspace flag
@@ -2431,7 +2431,7 @@ jobs:
         run: |
           dependabot_dir="\${{ steps.metadata.outputs.directory }}"
           if [[ "$dependabot_dir" == "/" || "$dependabot_dir" == "/main" ]]; then
-            echo "workspace=-iwr" >> $GITHUB_OUTPUT
+            echo "workspace=--include-workspace-root" >> $GITHUB_OUTPUT
           else
             # strip leading slash from directory so it works as a
             # a path to the workspace flag
@@ -3977,7 +3977,7 @@ jobs:
         run: |
           dependabot_dir="\${{ steps.metadata.outputs.directory }}"
           if [[ "$dependabot_dir" == "/" || "$dependabot_dir" == "/main" ]]; then
-            echo "workspace=-iwr" >> $GITHUB_OUTPUT
+            echo "workspace=--include-workspace-root" >> $GITHUB_OUTPUT
           else
             # strip leading slash from directory so it works as a
             # a path to the workspace flag
