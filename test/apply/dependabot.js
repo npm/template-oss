@@ -62,6 +62,7 @@ t.test('default', async t => {
   })
 
   t.ok(s.postDependabot)
+  t.match(s.postDependabot, 'echo "workspace=--include-workspace-root" >> $GITHUB_OUTPUT')
 })
 
 t.test('change strategy', async t => {
