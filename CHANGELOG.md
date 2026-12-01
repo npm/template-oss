@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.2.1](https://github.com/npm/template-oss/compare/v5.2.0...v5.2.1) (2026-12-01)
+### Bug Fixes
+* [`42ef56e`](https://github.com/npm/template-oss/commit/42ef56efd21400ea2c69e4e33ac8cdfc23c37177) [#575](https://github.com/npm/template-oss/pull/575) use long workspace root flag in Dependabot workflow (#575) (@nkolev92)
+
 ## [5.2.0](https://github.com/npm/template-oss/compare/v5.1.1...v5.2.0) (2026-11-23)
 ### Features
 * [`dafcbca`](https://github.com/npm/template-oss/commit/dafcbca2615db0b8bf98b5376c15a8d7029f6e0d) [#572](https://github.com/npm/template-oss/pull/572) add opt-in backport PR automation (#572) (@nkolev92)
