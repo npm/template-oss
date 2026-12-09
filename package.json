@@ -73,7 +73,7 @@
     "nock": "^14.0.6",
     "prettier": "^3.2.5",
     "tap": "^21.0.1",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.2"
   },
   "tap": {
     "timeout": 600,
