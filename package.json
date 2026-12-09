@@ -54,7 +54,7 @@
     "just-diff": "^6.0.0",
     "just-omit": "^2.2.0",
     "lodash": "^4.17.21",
-    "minimatch": "^10.0.3",
+    "minimatch": "^11.0.10",
     "npm-package-arg": "^14.0.0",
     "proc-log": "^7.0.0",
     "release-please": "^17.1.1",
