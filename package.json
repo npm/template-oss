@@ -45,7 +45,7 @@
     "@octokit/rest": "^22.0.0",
     "dedent": "^1.5.1",
     "diff": "^8.0.2",
-    "glob": "^13.0.0",
+    "glob": "^15.0.2",
     "handlebars": "^4.7.7",
     "hosted-git-info": "^10.1.1",
     "ini": "^7.0.0",
