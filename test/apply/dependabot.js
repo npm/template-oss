@@ -63,7 +63,15 @@ t.test('default', async t => {
     'open-pull-requests-limit': 10,
   })
 
-  for (const name of ['@npmcli/template-oss', '@npmcli/arborist', 'npm', 'pacote', 'semver', 'libnpmexec']) {
+  for (const name of [
+    '@npmcli/template-oss',
+    '@npmcli/arborist',
+    '@npmcli/name-from-folder',
+    'npm',
+    'pacote',
+    'semver',
+    'libnpmexec',
+  ]) {
     t.ok(
       cooldown.exclude.some(pattern => minimatch(name, pattern)),
       `${name} bypasses the cooldown`,
