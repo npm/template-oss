@@ -67,17 +67,28 @@ t.test('default', async t => {
     '@npmcli/template-oss',
     '@npmcli/arborist',
     '@npmcli/name-from-folder',
-    'npm',
     'pacote',
     'semver',
     'libnpmexec',
+    'libnpmhook',
   ]) {
     t.ok(
       cooldown.exclude.some(pattern => minimatch(name, pattern)),
       `${name} bypasses the cooldown`,
     )
   }
-  for (const name of ['chalk', '@octokit/rest', '@other/template-oss', 'npm-unrelated', 'libnpm-unrelated']) {
+  // only packages npm v10, v11 or v12 currently depend on are exempt
+  for (const name of [
+    'chalk',
+    '@octokit/rest',
+    '@other/template-oss',
+    'npm-unrelated',
+    'libnpm-unrelated',
+    'npm',
+    'node-gyp',
+    'content-type-to-language-name',
+    '@npmcli/ci-detect',
+  ]) {
     t.notOk(
       cooldown.exclude.some(pattern => minimatch(name, pattern)),
       `${name} keeps the default cooldown`,
