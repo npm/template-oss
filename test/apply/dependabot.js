@@ -1,5 +1,6 @@
 const t = require('tap')
 const yaml = require('yaml')
+const { minimatch } = require('minimatch')
 const setup = require('../setup.js')
 
 const setupDependabot = async (t, { branches = ['main'], ...config } = {}) => {
@@ -49,7 +50,8 @@ t.test('default', async t => {
   const s = await setupDependabot(t)
 
   t.equal(s.dependabot.length, 1)
-  t.strictSame(s.dependabot[0], {
+  const { cooldown, ...update } = s.dependabot[0]
+  t.strictSame(update, {
     'package-ecosystem': 'npm',
     directory: '/',
     schedule: { interval: 'daily' },
@@ -61,8 +63,59 @@ t.test('default', async t => {
     'open-pull-requests-limit': 10,
   })
 
+  for (const name of [
+    '@npmcli/template-oss',
+    '@npmcli/arborist',
+    '@npmcli/name-from-folder',
+    'pacote',
+    'semver',
+    'libnpmexec',
+    'libnpmhook',
+  ]) {
+    t.ok(
+      cooldown.exclude.some(pattern => minimatch(name, pattern)),
+      `${name} bypasses the cooldown`,
+    )
+  }
+  // only packages npm v10, v11 or v12 currently depend on are exempt
+  for (const name of [
+    'chalk',
+    '@octokit/rest',
+    '@other/template-oss',
+    'npm-unrelated',
+    'libnpm-unrelated',
+    'npm',
+    'node-gyp',
+    'content-type-to-language-name',
+    '@npmcli/ci-detect',
+  ]) {
+    t.notOk(
+      cooldown.exclude.some(pattern => minimatch(name, pattern)),
+      `${name} keeps the default cooldown`,
+    )
+  }
+  t.notOk(Object.hasOwn(cooldown, 'default-days'), 'leave the default cooldown duration unchanged')
+
   t.ok(s.postDependabot)
   t.match(s.postDependabot, 'echo "workspace=--include-workspace-root" >> $GITHUB_OUTPUT')
+})
+
+t.test('cooldown exclusions apply to all branches', async t => {
+  const s = await setupDependabot(t, {
+    branches: ['main', 'latest', 'release/v10'],
+  })
+
+  t.equal(s.dependabot.length, 3)
+  for (const update of s.dependabot) {
+    t.ok(
+      update.cooldown.exclude.some(pattern => minimatch('@npmcli/template-oss', pattern)),
+      `template-oss bypasses the cooldown on ${update['target-branch']}`,
+    )
+    t.ok(
+      update.cooldown.exclude.includes('pacote'),
+      `unscoped packages bypass the cooldown on ${update['target-branch']}`,
+    )
+  }
 })
 
 t.test('change strategy', async t => {
