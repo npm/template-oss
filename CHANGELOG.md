@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.3.0](https://github.com/npm/template-oss/compare/v5.2.1...v5.3.0) (2026-12-15)
+### Features
+* [`65d5de6`](https://github.com/npm/template-oss/commit/65d5de6701880dee3812eef1e2364320a5987222) [#586](https://github.com/npm/template-oss/pull/586) exempt npm CLI packages from Dependabot cooldown (#586) (@nkolev92)
+
 ## [5.2.1](https://github.com/npm/template-oss/compare/v5.2.0...v5.2.1) (2026-12-01)
 ### Bug Fixes
 * [`42ef56e`](https://github.com/npm/template-oss/commit/42ef56efd21400ea2c69e4e33ac8cdfc23c37177) [#575](https://github.com/npm/template-oss/pull/575) use long workspace root flag in Dependabot workflow (#575) (@nkolev92)
