@@ -54,3 +54,24 @@ t.test('workspace opt-in does not enable privileged root automation', async t =>
   t.notOk(await s.exists('.github/workflows/backport.yml'))
   t.notOk(await s.exists('.github/scripts/backport.cjs'))
 })
+
+t.test('turning it off removes the generated files but not hand-written ones', async t => {
+  const s = await setup(t, { package: { templateOSS: { backportAutomation: true } } })
+  await s.apply()
+  t.ok(await s.exists('.github/workflows/backport.yml'))
+  t.ok(await s.exists('.github/scripts/backport.cjs'))
+
+  const pkg = await s.readJson('package.json')
+  pkg.templateOSS.backportAutomation = false
+  pkg.templateOSS.version = '0.0.0'
+  await s.writeJson('package.json', pkg)
+  await s.apply()
+  t.notOk(await s.exists('.github/workflows/backport.yml'))
+  t.notOk(await s.exists('.github/scripts/backport.cjs'))
+
+  await s.writeFile('.github/workflows/backport.yml', 'name: Backport\n')
+  pkg.templateOSS.version = '0.0.0'
+  await s.writeJson('package.json', pkg)
+  await s.apply()
+  t.equal(await s.readFile('.github/workflows/backport.yml'), 'name: Backport\n')
+})
