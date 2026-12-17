@@ -42,6 +42,7 @@ The following repo files need to be added:
   .github/workflows/ci-release.yml
   .github/workflows/ci.yml
   .github/workflows/codeql-analysis.yml
+  .github/workflows/label-community-prs.yml
   .github/workflows/post-dependabot.yml
   .github/workflows/pull-request.yml
   .github/workflows/release-integration.yml
@@ -312,6 +313,7 @@ The following repo files need to be added:
   .github/workflows/ci-release.yml
   .github/workflows/ci.yml
   .github/workflows/codeql-analysis.yml
+  .github/workflows/label-community-prs.yml
   .github/workflows/post-dependabot.yml
   .github/workflows/pull-request.yml
   .github/workflows/release-integration.yml

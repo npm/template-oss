@@ -61,6 +61,23 @@ any of the same settings in the root.
 }
 ```
 
+#### Community PR labeling
+
+By default, the **root** repo gets `.github/workflows/label-community-prs.yml`, which adds the `Community` label to pull requests opened from a fork (except by bots).
+It only runs in repos owned by the `npm` organization, and is not added to release branches.
+
+To turn it off, set this option in the **root** `package.json` and run `template-oss-apply --force`:
+
+```json
+{
+  "templateOSS": {
+    "communityLabeling": false
+  }
+}
+```
+
+This removes the generated workflow if the repo already has it. A hand-written workflow with the same name, without the template-oss header, is left alone.
+
 #### Backport PR automation
 
 Backport automation is disabled by default.
@@ -78,6 +95,7 @@ With `rootRepo` enabled, this manages `.github/workflows/backport.yml` and `.git
 The helper needs no installed dependencies and works in both CommonJS and ESM repositories.
 Workspace configuration alone does not enable it.
 This option is independent of the existing numeric `backport` release/publishing setting and does not change release behavior.
+Setting it back to `false` removes both files on the next `template-oss-apply`, but only if they still have the template-oss header, so a hand-written `backport.yml` is left alone.
 
 Before using it:
 
