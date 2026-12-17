@@ -22,6 +22,7 @@ exports[`test/apply/files-snapshots.js > TAP > private workspace > promise must 
 .github/workflows/ci-release.yml
 .github/workflows/ci.yml
 .github/workflows/codeql-analysis.yml
+.github/workflows/label-community-prs.yml
 .github/workflows/post-dependabot.yml
 .github/workflows/pull-request.yml
 .github/workflows/release-integration.yml
@@ -56,6 +57,7 @@ exports[`test/apply/files-snapshots.js > TAP > turn off add/rm types > promise m
 .github/workflows/ci-release.yml
 .github/workflows/ci.yml
 .github/workflows/codeql-analysis.yml
+.github/workflows/label-community-prs.yml
 .github/workflows/post-dependabot.yml
 .github/workflows/pull-request.yml
 .github/workflows/release-integration.yml
@@ -79,6 +81,7 @@ exports[`test/apply/files-snapshots.js > TAP > turn off module > promise must re
 .github/workflows/ci-release.yml
 .github/workflows/ci.yml
 .github/workflows/codeql-analysis.yml
+.github/workflows/label-community-prs.yml
 .github/workflows/post-dependabot.yml
 .github/workflows/pull-request.yml
 .github/workflows/release-integration.yml
@@ -116,6 +119,7 @@ exports[`test/apply/files-snapshots.js > TAP > turn off specific files > promise
 .github/workflows/ci-release.yml
 .github/workflows/ci.yml
 .github/workflows/codeql-analysis.yml
+.github/workflows/label-community-prs.yml
 .github/workflows/post-dependabot.yml
 .github/workflows/pull-request.yml
 .github/workflows/release-integration.yml

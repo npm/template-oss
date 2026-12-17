@@ -828,6 +828,36 @@ jobs:
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
 
+.github/workflows/label-community-prs.yml
+========================================
+# This file is automatically added by @npmcli/template-oss. Do not edit.
+
+name: Label Community Pull Requests
+
+on:
+  pull_request_target:
+    types: [ opened, reopened ]
+
+permissions: {}
+
+jobs:
+  label:
+    # Pull requests from forks come from outside the team, since team members
+    # push branches directly to the repository.
+    if: >-
+      github.repository_owner == 'npm' && github.event.pull_request.head.repo.full_name != github.repository && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Add Community Label
+        env:
+          GH_TOKEN: \${{ github.token }}
+          REPO: \${{ github.repository }}
+          PR: \${{ github.event.pull_request.number }}
+        run: gh api --method POST "repos/$REPO/issues/$PR/labels" -f 'labels[]=Community'
+
 .github/workflows/post-dependabot.yml
 ========================================
 # This file is automatically added by @npmcli/template-oss. Do not edit.
@@ -2656,6 +2686,36 @@ jobs:
           languages: javascript
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
+
+.github/workflows/label-community-prs.yml
+========================================
+# This file is automatically added by @npmcli/template-oss. Do not edit.
+
+name: Label Community Pull Requests
+
+on:
+  pull_request_target:
+    types: [ opened, reopened ]
+
+permissions: {}
+
+jobs:
+  label:
+    # Pull requests from forks come from outside the team, since team members
+    # push branches directly to the repository.
+    if: >-
+      github.repository_owner == 'npm' && github.event.pull_request.head.repo.full_name != github.repository && github.event.pull_request.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Add Community Label
+        env:
+          GH_TOKEN: \${{ github.token }}
+          REPO: \${{ github.repository }}
+          PR: \${{ github.event.pull_request.number }}
+        run: gh api --method POST "repos/$REPO/issues/$PR/labels" -f 'labels[]=Community'
 
 .github/workflows/post-dependabot.yml
 ========================================
