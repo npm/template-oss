@@ -879,9 +879,13 @@ jobs:
       - name: Get Dependabot Directory
         if: contains(steps.metadata.outputs.dependency-names, '@npmcli/template-oss')
         id: flags
+        env:
+          DEPENDABOT_DIR: \${{ steps.metadata.outputs.directory }}
+          BASE_REF: \${{ github.event.pull_request.base.ref }}
         run: |
-          dependabot_dir="\${{ steps.metadata.outputs.directory }}"
-          if [[ "$dependabot_dir" == "/" || "$dependabot_dir" == "/main" ]]; then
+          dependabot_dir="$DEPENDABOT_DIR"
+          # Root updates report the target branch as the directory, e.g. /main or /release/v4
+          if [[ "$dependabot_dir" == "/" || "$dependabot_dir" == "/$BASE_REF" ]]; then
             echo "workspace=--include-workspace-root" >> $GITHUB_OUTPUT
           else
             # strip leading slash from directory so it works as a
@@ -2708,9 +2712,13 @@ jobs:
       - name: Get Dependabot Directory
         if: contains(steps.metadata.outputs.dependency-names, '@npmcli/template-oss')
         id: flags
+        env:
+          DEPENDABOT_DIR: \${{ steps.metadata.outputs.directory }}
+          BASE_REF: \${{ github.event.pull_request.base.ref }}
         run: |
-          dependabot_dir="\${{ steps.metadata.outputs.directory }}"
-          if [[ "$dependabot_dir" == "/" || "$dependabot_dir" == "/main" ]]; then
+          dependabot_dir="$DEPENDABOT_DIR"
+          # Root updates report the target branch as the directory, e.g. /main or /release/v4
+          if [[ "$dependabot_dir" == "/" || "$dependabot_dir" == "/$BASE_REF" ]]; then
             echo "workspace=--include-workspace-root" >> $GITHUB_OUTPUT
           else
             # strip leading slash from directory so it works as a
@@ -4394,9 +4402,13 @@ jobs:
       - name: Get Dependabot Directory
         if: contains(steps.metadata.outputs.dependency-names, '@npmcli/template-oss')
         id: flags
+        env:
+          DEPENDABOT_DIR: \${{ steps.metadata.outputs.directory }}
+          BASE_REF: \${{ github.event.pull_request.base.ref }}
         run: |
-          dependabot_dir="\${{ steps.metadata.outputs.directory }}"
-          if [[ "$dependabot_dir" == "/" || "$dependabot_dir" == "/main" ]]; then
+          dependabot_dir="$DEPENDABOT_DIR"
+          # Root updates report the target branch as the directory, e.g. /main or /release/v4
+          if [[ "$dependabot_dir" == "/" || "$dependabot_dir" == "/$BASE_REF" ]]; then
             echo "workspace=--include-workspace-root" >> $GITHUB_OUTPUT
           else
             # strip leading slash from directory so it works as a
