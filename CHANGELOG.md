@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.4.0](https://github.com/npm/template-oss/compare/v5.3.0...v5.4.0) (2026-12-17)
+### Features
+* [`8503bc9`](https://github.com/npm/template-oss/commit/8503bc92d7a59a1687c61279385941a7c0b2cc88) [#592](https://github.com/npm/template-oss/pull/592) label community pull requests (#592) (@jeffkl, @Copilot)
+### Bug Fixes
+* [`ec3e7dd`](https://github.com/npm/template-oss/commit/ec3e7dd972bd550428a3c48b5a98aaf7abfe2e42) [#591](https://github.com/npm/template-oss/pull/591) treat Dependabot's target branch as the root in post-dependabot (#591) (@jeffkl, @Copilot)
+
 ## [5.3.0](https://github.com/npm/template-oss/compare/v5.2.1...v5.3.0) (2026-12-15)
 ### Features
 * [`65d5de6`](https://github.com/npm/template-oss/commit/65d5de6701880dee3812eef1e2364320a5987222) [#586](https://github.com/npm/template-oss/pull/586) exempt npm CLI packages from Dependabot cooldown (#586) (@nkolev92)
